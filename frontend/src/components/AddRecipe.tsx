@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../apiConfig';
+import type { Recipe } from '../interfaces/Recipe';
 import RecipeForm from './RecipeForm';
 
 const AddRecipe = () => {
@@ -8,7 +9,7 @@ const AddRecipe = () => {
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
 
-  const handleAdd = async (recipe: Omit<import("../interfaces/Recipe").Recipe, 'id'>) => {
+  const handleAdd = async (recipe: Omit<Recipe, 'id'>) => {
     setLoading(true);
     setError(null);
     try {
