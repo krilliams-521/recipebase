@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Recipe } from '../interfaces/Recipe';
 import RecipeCard from './RecipeCard';
+import Loading from './shared/Loading';
 import { API_URL } from '../apiConfig';
 
 const RecipeList: React.FC = () => {
@@ -29,11 +30,7 @@ const RecipeList: React.FC = () => {
   }, []);
 
   if (loading) {
-    return (
-      <div className="max-w-5xl mx-auto px-4 py-10">
-        <p>Loading...</p>
-      </div>
-    );
+    return <Loading />;
   }
 
   if (error) {

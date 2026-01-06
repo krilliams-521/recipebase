@@ -1,5 +1,6 @@
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import Loading from './shared/Loading';
 import type { Recipe } from '../interfaces/Recipe';
 import { API_URL } from '../apiConfig';
 
@@ -32,9 +33,7 @@ const RecipeDetails = () => {
 
   if (loading) {
     return (
-      <div className="max-w-5xl mx-auto px-4 py-10">
-        <p>Loading...</p>
-      </div>
+      <Loading />
     );
   }
 

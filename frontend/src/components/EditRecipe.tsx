@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import type { Recipe } from '../interfaces/Recipe';
 import { API_URL } from '../apiConfig';
 import RecipeForm from './RecipeForm';
+import Loading from './shared/Loading';
 
 const EditRecipe = () => {
   const { id } = useParams<{ id: string }>();
@@ -57,9 +58,7 @@ const EditRecipe = () => {
 
   if (loading) {
     return (
-      <div className="max-w-5xl mx-auto px-4 py-10">
-        <p>Loading...</p>
-      </div>
+      <Loading />
     );
   }
 
